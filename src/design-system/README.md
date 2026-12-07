@@ -2,7 +2,7 @@
 
 `src/design-system/openboa.tokens.json` pins the canonical palette, typography,
 spacing, and radius tokens from `@openboa/yogurt@1.0.0`
-(`yogurt-repo@0f2d2376edad55126027e7ddc7512377a26538bf`).
+(`yogurt-repo@f2a66dd9a414da94de53fe835b007945657303d7`).
 
 Regenerate derived CSS and TypeScript aliases after an intentional token update:
 

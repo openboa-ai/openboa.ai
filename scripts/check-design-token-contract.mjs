@@ -24,7 +24,7 @@ const [snapshotHash, fontHash, iconHash] = await Promise.all([
   digest("src/app/icon.svg"),
 ])
 
-const expectedCommit = "0f2d2376edad55126027e7ddc7512377a26538bf"
+const expectedCommit = "f2a66dd9a414da94de53fe835b007945657303d7"
 const expectedLayerHeader =
   "@layer theme, base, components, utilities;\n@layer theme.yg, components.ui-sdk, components.yg-base, components.yg, components.yg-patterns, utilities.yg;"
 
