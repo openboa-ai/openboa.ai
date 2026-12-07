@@ -65,7 +65,7 @@ export function OpenBoaHomeView() {
       ? "0 2px 28px rgba(4, 6, 10, 0.9)"
       : "0 2px 24px rgba(247, 248, 250, 0.96)";
 
-  const bodyInk = appearance === "dark" ? "#DDE4EC" : "#1F2933";
+  const bodyInk = "color-mix(in srgb, var(--yg-text) 86%, transparent)";
   const [act1, act2, act3] = OPENBOA_VISION.acts;
 
   return (

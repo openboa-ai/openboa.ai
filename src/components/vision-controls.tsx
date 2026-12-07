@@ -21,6 +21,7 @@ export function HoldToBreakControl() {
       : "0 1px 14px rgba(247, 248, 250, 0.96)";
 
   return (
+    /* yogurt-allow-raw: bespoke frameless 3D field compression trigger */
     <button
       type="button"
       onPointerDown={(e) => {
@@ -87,9 +88,9 @@ export function HoldToBreakControl() {
       </span>
 
       <span
-        className="mono-telemetry text-[10px] uppercase tracking-[0.14em] transition-colors duration-200"
+        className="mono-telemetry text-[11px] uppercase tracking-[0.14em] transition-colors duration-200"
         style={{
-          color: holding ? "var(--yg-text)" : "var(--yg-text-muted)",
+          color: holding ? "var(--yg-text)" : "var(--yg-muted)",
           textShadow,
         }}
       >

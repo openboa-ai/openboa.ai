@@ -24,14 +24,14 @@ const [snapshotHash, fontHash, iconHash] = await Promise.all([
   digest("src/app/icon.svg"),
 ])
 
-const expectedCommit = "8c0de34ce2bcf795c44e28c406a6070fd1a4eaca"
+const expectedCommit = "da1b837d2aa8a9c29fa8c64536bb6f839b938a90"
 const expectedLayerHeader =
-  "@layer theme, base, ui-sdk, yg.tokens, yg.base, yg.components, yg.patterns, yg.utilities, components, utilities;"
+  "@layer theme, base, ui-sdk, components, utilities;\n@layer theme.yg, components.ui-sdk, components.yg-base, components.yg, components.yg-patterns, utilities.yg;"
 
 const checks = [
   [
     "canonical Yogurt token snapshot hash is pinned",
-    snapshotHash === "f42926bd163c21e0e8fc74f9924dfbae88ce23e5aee3edff843cd06a25564993",
+    snapshotHash === "257ed8c32d0700fd448fcc5d98cedcc4a7bafb01b466523ba29ad473d7c83c03",
   ],
   [
     "generated outputs retain @openboa/yogurt provenance",
@@ -41,16 +41,19 @@ const checks = [
     "canonical Ink Blue and neutral tokens are generated",
     [
       "--ob-color-brand-ink-light: #175174",
+      "--ob-color-brand-action: #2B729B",
       "--ob-color-brand-ink-dark: #79B3D6",
       "--ob-color-canvas-light: #FFFFFF",
-      "--ob-color-canvas-dark: #0A0A0D",
+      "--ob-color-surface-light: #F3F3F6",
+      "--ob-color-canvas-dark: #0E0E11",
       '--ob-font-sans: "Rethink Sans"',
     ].every((value) => generatedCss.includes(value)),
   ],
   [
-    "globals.css opens with canonical Tailwind v4 + Yogurt cascade order",
+    "globals.css opens with canonical Tailwind v4 + Yogurt cascade order and @theme bridge",
     globals.trimStart().startsWith(expectedLayerHeader) &&
-      globals.includes('@import "@openboa/yogurt/styles.css";'),
+      globals.includes('@import "@openboa/yogurt/styles.css";') &&
+      globals.includes('@import "@openboa/yogurt/tailwind.css";'),
   ],
   [
     "authored globals.css consumes aliases without raw hex colors",

@@ -2,10 +2,10 @@ import { createHash } from "node:crypto"
 import { readFile, writeFile } from "node:fs/promises"
 import { exit } from "node:process"
 
-const SOURCE_PACKAGE = "@openboa/yogurt@0.2.0-local.1"
-const SOURCE_COMMIT = "8c0de34ce2bcf795c44e28c406a6070fd1a4eaca"
+const SOURCE_PACKAGE = "@openboa/yogurt@1.0.0"
+const SOURCE_COMMIT = "da1b837d2aa8a9c29fa8c64536bb6f839b938a90"
 const EXPECTED_SNAPSHOT_SHA256 =
-  "f42926bd163c21e0e8fc74f9924dfbae88ce23e5aee3edff843cd06a25564993"
+  "257ed8c32d0700fd448fcc5d98cedcc4a7bafb01b466523ba29ad473d7c83c03"
 
 const snapshotUrl = new URL(
   "../src/design-system/openboa.tokens.json",
@@ -42,7 +42,7 @@ function hex(family, step) {
 }
 
 const colors = {
-  canvasLight: hex("neutral", 50),
+  canvasLight: hex("neutral", 0),
   surfaceLight: hex("neutral", 100),
   canvasDark: hex("neutral", 950),
   surfaceDark: hex("neutral", 900),
@@ -51,6 +51,7 @@ const colors = {
   mutedLight: hex("neutral", 600),
   mutedDark: hex("neutral", 300),
   brandInkLight: hex("slate", 700),
+  brandAction: hex("slate", 600),
   brandInkDark: hex("slate", 300),
   brandHoverLight: hex("slate", 800),
   brandSoftLight: hex("slate", 50),
