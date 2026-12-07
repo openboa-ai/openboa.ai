@@ -1,4 +1,4 @@
-@layer theme, base, components, utilities;
+@layer theme, base, ui-sdk, components, utilities;
 @layer theme.yg, components.ui-sdk, components.yg-base, components.yg, components.yg-patterns, utilities.yg;
 
 @import "tailwindcss";

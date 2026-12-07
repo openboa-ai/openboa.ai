@@ -12,8 +12,8 @@ importers:
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.1)(react@19.3.0)
       '@openboa/yogurt':
-        specifier: file:./vendor/openboa-yogurt-1.0.0.tgz
-        version: file:vendor/openboa-yogurt-1.0.0.tgz(@types/react@19.3.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: github:openboa-ai/yogurt#da1b837d2aa8a9c29fa8c64536bb6f839b938a90
+        version: https://codeload.github.com/openboa-ai/yogurt/tar.gz/da1b837d2aa8a9c29fa8c64536bb6f839b938a90(@types/react@19.3.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@ui-sdk/react':
         specifier: 0.1.0-beta.13
         version: 0.1.0-beta.13(@types/react@19.3.2)(@ui-sdk/core@0.1.0-beta.13)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -475,8 +475,8 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@openboa/yogurt@file:vendor/openboa-yogurt-1.0.0.tgz':
-    resolution: {integrity: sha512-jbKLuehhyU4f6Jiaz9k0sROCBaxXt7xhITT8YSTeh/9XVZ9i43ENjbvY0JU8jEggc5seKlfMLhOS0LW3tJibBA==, tarball: file:vendor/openboa-yogurt-1.0.0.tgz}
+  '@openboa/yogurt@https://codeload.github.com/openboa-ai/yogurt/tar.gz/da1b837d2aa8a9c29fa8c64536bb6f839b938a90':
+    resolution: {tarball: https://codeload.github.com/openboa-ai/yogurt/tar.gz/da1b837d2aa8a9c29fa8c64536bb6f839b938a90}
     version: 1.0.0
     hasBin: true
     peerDependencies:
@@ -2453,7 +2453,7 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@openboa/yogurt@file:vendor/openboa-yogurt-1.0.0.tgz(@types/react@19.3.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@openboa/yogurt@https://codeload.github.com/openboa-ai/yogurt/tar.gz/da1b837d2aa8a9c29fa8c64536bb6f839b938a90(@types/react@19.3.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@ui-sdk/core': 0.1.0-beta.13
       '@ui-sdk/react': 0.1.0-beta.13(@types/react@19.3.2)(@ui-sdk/core@0.1.0-beta.13)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
