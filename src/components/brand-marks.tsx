@@ -24,7 +24,7 @@ export function OpenBoaLockup({
       <title>OpenBoa</title>
       <g
         transform="translate(-20.21937 -11.87913) scale(1.00972)"
-        style={{ fill: "var(--yg-brand-ink, var(--ob-color-brand-ink-light))" }}
+        style={{ fill: "var(--ob-logo-mark, var(--ob-color-brand-ink-light))" }}
       >
         <path d={UPRIGHT_9_PATH} />
       </g>

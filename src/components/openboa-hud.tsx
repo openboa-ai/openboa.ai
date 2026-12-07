@@ -117,15 +117,15 @@ export function OpenBoaHud() {
                 aria-current={item.active ? "page" : undefined}
                 className="relative py-1 flex items-center gap-1.5 text-[12px] mono-telemetry uppercase transition-colors no-underline"
                 style={{
-                  color: item.active ? "var(--yg-text)" : "var(--yg-text-muted)",
+                  color: item.active ? "var(--yg-text)" : "var(--yg-muted)",
                 }}
               >
                 <span
                   style={{
                     color: item.active
                       ? "var(--yg-brand-ink)"
-                      : "var(--yg-text-muted)",
-                    opacity: item.active ? 1 : 0.55,
+                      : "var(--yg-muted)",
+                    opacity: item.active ? 1 : 0.65,
                   }}
                 >
                   {item.code}
@@ -157,8 +157,7 @@ export function OpenBoaHud() {
               href={EXTERNAL_LINKS.x}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline text-[12px] mono-telemetry uppercase transition-opacity opacity-65 hover:opacity-100 no-underline"
-              style={{ color: "var(--yg-text-muted)" }}
+              className="hidden sm:inline text-[12px] mono-telemetry uppercase transition-opacity opacity-65 hover:opacity-100 no-underline text-yg-muted"
             >
               X ↗
             </a>
@@ -195,7 +194,7 @@ export function OpenBoaHud() {
               className="px-3 py-1 rounded-full text-[11px] mono-telemetry uppercase no-underline transition-colors"
               style={{
                 backgroundColor: item.active ? "var(--yg-brand)" : "transparent",
-                color: item.active ? "#FFFFFF" : "var(--yg-text-muted)",
+                color: item.active ? "var(--yg-on-brand)" : "var(--yg-muted)",
               }}
             >
               {item.label}
@@ -207,11 +206,10 @@ export function OpenBoaHud() {
       {/* Bottom Spatial Instrument Strip */}
       <footer className="fixed bottom-4 sm:bottom-6 inset-x-5 sm:inset-x-7 md:inset-x-10 z-30 flex items-center justify-between pointer-events-none">
         <div
-          className={`mono-telemetry text-[10px] sm:text-[11px] uppercase ${
+          className={`mono-telemetry text-[11px] uppercase text-yg-muted ${
             !isHome ? "px-3 py-1 rounded-full" : ""
           }`}
           style={{
-            color: "var(--yg-text-muted)",
             ...(isHome
               ? {}
               : {
@@ -228,7 +226,7 @@ export function OpenBoaHud() {
             <span>OPENBOA // APPROACH</span>
           ) : (
             <span>
-              <span style={{ color: "var(--yg-brand-ink)" }}>
+              <span className="text-yg-brand-ink">
                 {currentActMeta.code}
               </span>{" "}
               / {currentActMeta.label}
@@ -245,6 +243,7 @@ export function OpenBoaHud() {
             {OPENBOA_VISION.acts.map((act, idx) => {
               const active = activeAct === idx;
               return (
+                /* yogurt-allow-raw: minimal 2px spatial chapter rail indicator */
                 <button
                   key={act.id}
                   type="button"
@@ -265,8 +264,8 @@ export function OpenBoaHud() {
                   <span
                     className="hidden sm:inline mono-telemetry text-[11px] uppercase transition-colors"
                     style={{
-                      color: active ? "var(--yg-text)" : "var(--yg-text-muted)",
-                      opacity: active ? 1 : 0.55,
+                      color: active ? "var(--yg-text)" : "var(--yg-muted)",
+                      opacity: active ? 1 : 0.65,
                     }}
                   >
                     {act.code}
@@ -279,10 +278,7 @@ export function OpenBoaHud() {
           <div />
         )}
 
-        <div
-          className="mono-telemetry text-[10px] sm:text-[11px] uppercase flex items-center gap-2"
-          style={{ color: "var(--yg-text-muted)" }}
-        >
+        <div className="mono-telemetry text-[11px] uppercase flex items-center gap-2 text-yg-muted">
           <span
             className="inline-block w-1.5 h-1.5 rounded-full"
             style={{ backgroundColor: "var(--yg-brand-ink)" }}

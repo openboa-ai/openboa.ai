@@ -1,21 +1,24 @@
-@layer theme, base, ui-sdk, yg.tokens, yg.base, yg.components, yg.patterns, yg.utilities, components, utilities;
+@layer theme, base, components, utilities;
+@layer theme.yg, components.ui-sdk, components.yg-base, components.yg, components.yg-patterns, utilities.yg;
 
 @import "tailwindcss";
 @import "@openboa/yogurt/styles.css";
+@import "@openboa/yogurt/tailwind.css";
 
 @layer base {
   :root {
     --boa-charge: 0;
-    --yg-font: var(--font-rethink-sans), var(--ob-font-sans);
+    --boa-font-family: var(--font-rethink-sans), var(--ob-font-sans);
     --ob-stage-light: var(--ob-color-surface-light);
     --ob-stage-dark: var(--ob-color-canvas-dark);
+    --ob-logo-mark: var(--ob-color-brand-ink-light);
   }
 
   html {
     view-transition-name: none;
     background-color: var(--ob-stage-light);
     color: var(--yg-text, var(--ob-color-ink-light));
-    font-family: var(--yg-font, var(--ob-font-sans));
+    font-family: var(--boa-font-family);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -23,6 +26,7 @@
   html[data-appearance="dark"] {
     background-color: var(--ob-stage-dark);
     color: var(--ob-color-ink-dark);
+    --ob-logo-mark: var(--ob-color-brand-ink-dark);
   }
 
   body {
@@ -54,7 +58,7 @@
   }
 
   .display-headline {
-    font-family: var(--yg-font, var(--ob-font-sans));
+    font-family: var(--boa-font-family);
     font-weight: 510;
     letter-spacing: -0.044em;
     line-height: 0.95;
@@ -71,14 +75,14 @@
   }
 
   .editorial-lead {
-    font-family: var(--yg-font, var(--ob-font-sans));
+    font-family: var(--boa-font-family);
     font-weight: 420;
     letter-spacing: -0.014em;
     line-height: 1.54;
   }
 
   .mono-telemetry {
-    font-family: var(--ob-font-mono);
+    font-family: var(--boa-font-mono);
     font-variant-numeric: tabular-nums;
     font-weight: 540;
     letter-spacing: 0.14em;

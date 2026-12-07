@@ -1,0 +1,9 @@
+{
+  "surfaces": {
+    "web": {
+      "target": "web",
+      "root": "src"
+    }
+  },
+  "version": "1.0.0"
+}

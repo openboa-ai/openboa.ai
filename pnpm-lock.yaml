@@ -12,8 +12,8 @@ importers:
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.1)(react@19.3.0)
       '@openboa/yogurt':
-        specifier: file:./vendor/openboa-yogurt-0.2.0-local.1.tgz
-        version: file:vendor/openboa-yogurt-0.2.0-local.1.tgz(@types/react@19.3.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: file:./vendor/openboa-yogurt-1.0.0.tgz
+        version: file:vendor/openboa-yogurt-1.0.0.tgz(@types/react@19.3.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@ui-sdk/react':
         specifier: 0.1.0-beta.13
         version: 0.1.0-beta.13(@types/react@19.3.2)(@ui-sdk/core@0.1.0-beta.13)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -475,9 +475,9 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@openboa/yogurt@file:vendor/openboa-yogurt-0.2.0-local.1.tgz':
-    resolution: {integrity: sha512-D+scKw9EHMc7aOl8AM9xhLcmue/PHlZHsSVKakHW6NPdWfTgMd8lRXODmRUTYT8MYb1EjoviB+bCtR45Kp0QFw==, tarball: file:vendor/openboa-yogurt-0.2.0-local.1.tgz}
-    version: 0.2.0-local.1
+  '@openboa/yogurt@file:vendor/openboa-yogurt-1.0.0.tgz':
+    resolution: {integrity: sha512-+ftdXHls7MsrStY3RWwcl8rCVDwIun8Kv6rfwjZnBc8pbXXUSFu54LvKcd1gnXDVhZ/tal0UDIV3hqGwmyqFwg==, tarball: file:vendor/openboa-yogurt-1.0.0.tgz}
+    version: 1.0.0
     hasBin: true
     peerDependencies:
       react: '>=19.2.0 <20'
@@ -2453,7 +2453,7 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@openboa/yogurt@file:vendor/openboa-yogurt-0.2.0-local.1.tgz(@types/react@19.3.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@openboa/yogurt@file:vendor/openboa-yogurt-1.0.0.tgz(@types/react@19.3.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@ui-sdk/core': 0.1.0-beta.13
       '@ui-sdk/react': 0.1.0-beta.13(@types/react@19.3.2)(@ui-sdk/core@0.1.0-beta.13)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)

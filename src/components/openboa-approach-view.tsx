@@ -7,7 +7,7 @@ import { useOpenBoa } from "@/components/openboa-context";
 
 export function OpenBoaApproachView() {
   const { appearance } = useOpenBoa();
-  const bodyInk = appearance === "dark" ? "#DDE4EC" : "#1F2933";
+  const bodyInk = "color-mix(in srgb, var(--yg-text) 86%, transparent)";
   const textShadow =
     appearance === "dark"
       ? "0 2px 24px rgba(4, 6, 10, 0.88)"
@@ -59,8 +59,8 @@ export function OpenBoaApproachView() {
                   {item.title}
                 </h2>
                 <p
-                  className="editorial-lead mt-2.5 mb-0 text-[clamp(0.96rem,1.1vw,1.06rem)] leading-[1.6]"
-                  style={{ color: "var(--yg-text-muted)", textShadow }}
+                  className="editorial-lead mt-2.5 mb-0 text-[clamp(0.96rem,1.1vw,1.06rem)] leading-[1.6] text-yg-muted"
+                  style={{ textShadow }}
                 >
                   {item.body}
                 </p>
