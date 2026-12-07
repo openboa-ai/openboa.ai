@@ -476,7 +476,7 @@ packages:
     engines: {node: '>=12.4.0'}
 
   '@openboa/yogurt@file:vendor/openboa-yogurt-1.0.0.tgz':
-    resolution: {integrity: sha512-+ftdXHls7MsrStY3RWwcl8rCVDwIun8Kv6rfwjZnBc8pbXXUSFu54LvKcd1gnXDVhZ/tal0UDIV3hqGwmyqFwg==, tarball: file:vendor/openboa-yogurt-1.0.0.tgz}
+    resolution: {integrity: sha512-rwIIX2wZGt31TxAe0VI+lZ40v3HGCfjyVsC6FmZHmD0M7kGzV8eAVW+Gk/FHgwZEpucElOtxPmnYtA6pNcKdvg==, tarball: file:vendor/openboa-yogurt-1.0.0.tgz}
     version: 1.0.0
     hasBin: true
     peerDependencies:
