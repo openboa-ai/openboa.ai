@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises"
 import { exit } from "node:process"
 
 const SOURCE_PACKAGE = "@openboa/yogurt@1.0.0"
-const SOURCE_COMMIT = "f2a66dd9a414da94de53fe835b007945657303d7"
+const SOURCE_COMMIT = "b582bb73c76f52009c928d3db2dbd32e24d2c92a"
 const EXPECTED_SNAPSHOT_SHA256 =
   "257ed8c32d0700fd448fcc5d98cedcc4a7bafb01b466523ba29ad473d7c83c03"
 
