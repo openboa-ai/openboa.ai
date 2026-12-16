@@ -1,17 +1,18 @@
-<img src="src/app/icon.svg" alt="OpenBoa mark" width="80">
-
 # OpenBoa.ai
 
 Every limit has a shelf life.
 
-The official website for OpenBoa ([openboa.ai](https://openboa.ai)) — building the Business of Agents in the open. Built with Next.js, React, `@openboa/yogurt`, Three.js, GSAP, and Lenis, the site pairs a persistent interactive 3D field of instanced Upright 9 marks with OpenBoa's vision and approach across `/`, `/approach`, and `/vision`.
+[OpenBoa](https://www.openboa.ai/) imagines a future where the closer someone gets to their dream, the bigger it grows. We build tools that let AI agents work together on one person’s idea and discover what else it could become.
+
+Follow the light from the shelf to the skyline. [Approach](https://www.openboa.ai/approach#read) shows how agents explore an idea together. [Vision](https://www.openboa.ai/vision#read) asks what someone might dream of next.
+
+The three pages share one interactive illustration built with Next.js, React, Canvas and `@openboa/yogurt`.
+
+See [how the site works](docs/engineering/site.md) for the page structure, interactions and visual checks.
 
 ## Local development
 
-Requirements:
-
-- Node.js 20.9 or newer
-- pnpm 10.30.2
+Use Node.js 24.5.0 and pnpm 10.30.2 to match CI. The application requires Node.js 20.9 or newer. The scene and rendered page tests use built-in TypeScript support in Node.js 24.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -23,21 +24,20 @@ pnpm dev
 ```bash
 pnpm audit --audit-level=moderate
 pnpm test:repository-security
-pnpm tokens:check
 pnpm test:responsive
+pnpm test:shelf
+pnpm exec next typegen
 pnpm exec tsc --noEmit
 pnpm lint
 pnpm build
 ```
 
-After building, start the production server and validate its response headers:
+Run `pnpm start` after building. In another terminal, check the rendered pages and response headers. Both checks accept `BASE_URL` and default to `http://127.0.0.1:3000`.
 
 ```bash
-pnpm start
+pnpm test:pages
 pnpm test:security
 ```
-
-Pull requests run the same checks in GitHub Actions. Dependency changes also pass GitHub's dependency review before merge.
 
 ## Security
 

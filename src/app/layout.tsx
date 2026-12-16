@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { OpenBoaProvider } from "@/components/openboa-context";
-import { OpenBoaShell } from "@/components/openboa-shell";
+import { StructuredData } from "@/components/structured-data";
 import { EXTERNAL_LINKS, OPENBOA_VISION, SITE_URL } from "@/lib/brand";
+import { pages } from "@/lib/site-pages";
 import "@/design-system/generated/openboa-tokens.css";
 import "./globals.css";
 
@@ -23,15 +23,11 @@ const rethinkSans = localFont({
   display: "swap",
 });
 
-const SITE_TITLE = `OpenBoa — ${OPENBOA_VISION.headline}`;
-const SITE_DESCRIPTION = OPENBOA_VISION.statement;
+const SITE_DESCRIPTION = OPENBOA_VISION.nameOrigin.body;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: SITE_TITLE,
-    template: "%s — OpenBoa",
-  },
+  title: pages["/"].title,
   description: SITE_DESCRIPTION,
   applicationName: "OpenBoa",
   authors: [{ name: "OpenBoa", url: SITE_URL }],
@@ -43,12 +39,9 @@ export const metadata: Metadata = {
     "Business of Agents",
     "Every limit has a shelf life",
     "human imagination",
-    "autonomous systems",
+    "agent-native world",
     "open source",
   ],
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -71,28 +64,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  openGraph: {
-    type: "website",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    url: SITE_URL,
-    siteName: "OpenBoa",
-    locale: "en_US",
-    images: [
-      {
-        url: "/openboa-open-graph.png",
-        width: 1200,
-        height: 630,
-        alt: SITE_TITLE,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: ["/openboa-open-graph.png"],
-  },
 };
 
 const structuredData = {
@@ -102,7 +73,7 @@ const structuredData = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: "OpenBoa",
-      knowsAbout: "Business of Agents",
+      knowsAbout: OPENBOA_VISION.nameOrigin.expansion,
       slogan: OPENBOA_VISION.headline,
       url: SITE_URL,
       logo: `${SITE_URL}/icon-512.png`,
@@ -131,16 +102,10 @@ export default function RootLayout({
       lang="en"
       className={`${rethinkSans.variable} yg-root`}
       data-appearance="light"
-      suppressHydrationWarning
     >
       <body className="antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-        <OpenBoaProvider>
-          <OpenBoaShell>{children}</OpenBoaShell>
-        </OpenBoaProvider>
+        <StructuredData data={structuredData} />
+        {children}
       </body>
     </html>
   );

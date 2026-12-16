@@ -66,6 +66,9 @@ jobs:
       - name: Wait for production server
         run: curl --fail --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:3000/ > /dev/null
 
+      - name: Check rendered pages
+        run: pnpm test:pages
+
       - name: Check security headers
         run: pnpm test:security
 

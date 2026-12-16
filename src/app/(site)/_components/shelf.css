@@ -1,0 +1,163 @@
+.slate {
+  --edge: max(4.35vw, var(--boa-space-20));
+  --day: var(--boa-color-neutral-100);
+  --head: clamp(68px, 10.4svh, 122px);
+  font: 500 clamp(15px, 1.16vw, 23px) / 1.35 var(--boa-font-family);
+  letter-spacing: -0.024em;
+  background: var(--day);
+  color: var(--ink);
+  position: fixed;
+  view-transition-name: none;
+  inset: 0;
+  overflow: clip;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.slate nav {
+  display: flex;
+  align-items: center;
+  gap: var(--boa-space-16);
+  padding: 0 var(--edge);
+  height: var(--head);
+  position: relative;
+  z-index: 3;
+}
+.slate .sl-home {
+  margin-right: auto;
+}
+.sl-home svg {
+  width: clamp(116px, 10vw, 194px);
+  height: auto;
+}
+.slate .sl-sound {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  padding: 0;
+  background: none;
+  width: 44px;
+}
+.slate .sl-sound svg {
+  width: 26px;
+  height: auto;
+}
+.slate .sl-sound[aria-pressed="false"] path {
+  transform: scaleY(0.41);
+  transform-origin: 50% 50%;
+}
+.slate .sl-sound path {
+  transition: transform 0.17s steps(4);
+}
+.sl-menu summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+}
+.sl-menu summary::-webkit-details-marker {
+  display: none;
+}
+.sl-menu i {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: currentColor;
+}
+.sl-menu[open] i:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+.sl-menu[open] i:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+.sl-content {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sl-board {
+  width: min(81vw, 137svh);
+  margin: 0 auto;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: min(69svh, 44vw);
+  min-height: 200px;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  --across: 8;
+}
+.sl-art {
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sl-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-aspect-ratio: 1.15) {
+  .sl-board {
+    width: 86vw;
+    --across: 6;
+    height: min(58svh, 117vw);
+  }
+  .slate nav {
+    gap: 6px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .slate {
+    --head: 50px;
+  }
+  .sl-board {
+    width: 78vw;
+    min-height: 0;
+    height: min(57svh, 47vw);
+  }
+}
+.sl-resident {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1;
+  pointer-events: auto;
+  visibility: hidden;
+  transform-origin: 50% 86%;
+}
+.sl-resident svg.yg-living-culture {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sl-resident svg.yg-living-culture {
+    transform-origin: 50% 86%;
+    animation: sl-poise var(--yg-lc-breath-duration) ease-in-out var(--yg-lc-breath-delay) infinite;
+  }
+  @keyframes sl-poise {
+    0%,
+    100% {
+      transform: skewX(0) scale(1);
+    }
+    32% {
+      transform: skewX(1.8deg) scale(0.983, 1.043);
+    }
+    68% {
+      transform: skewX(-1deg) scale(1.021, 0.972);
+    }
+  }
+}
