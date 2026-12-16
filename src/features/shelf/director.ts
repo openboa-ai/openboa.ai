@@ -239,7 +239,7 @@ export function mount(canvas: HTMLCanvasElement, menu: HTMLDetailsElement, optio
     } else controls.release();
     if (position > bridgeStart && act === 2 && !reduced.matches) retarget = true;
     sound.strike(2);
-    request();
+    poseChanged();
   }
   function overCar(e: PointerEvent) {
     if (position !== 2 || retarget || act !== 2) return false;
@@ -267,6 +267,9 @@ export function mount(canvas: HTMLCanvasElement, menu: HTMLDetailsElement, optio
     if (round(next * 14) !== round(previous * 14)) sound.strike(1);
     if (previous === next) return;
     pose[control] = next;
+    poseChanged();
+  }
+  function poseChanged() {
     // A stream of pointer events should update one history entry, once.
     window.clearTimeout(poseTimer);
     poseTimer = window.setTimeout(commitPose, motion.fast);

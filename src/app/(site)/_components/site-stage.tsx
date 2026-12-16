@@ -24,9 +24,9 @@ function Elsewhere() {
   );
 }
 
-function Essay({ approach, advance }: { approach: boolean; advance: () => void }) {
+function Essay({ approach, advance }: { approach: boolean; advance: (section: number) => void }) {
   const { heading, lead, sections } = articles[approach ? "/approach" : "/vision"];
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState<number>(() => history.state?.reading?.section ?? 0);
   return (
     <>
       <h2 id="ob-heading">{heading}</h2>
@@ -45,7 +45,7 @@ function Essay({ approach, advance }: { approach: boolean; advance: () => void }
       </div>
       <footer className="ob-colophon">
         <Elsewhere />
-        <Button size="touch" emphasis="quiet" onClick={advance}>
+        <Button size="touch" emphasis="quiet" onClick={() => advance(active)}>
           {approach ? "Vision →" : "Back to shelf ↑"}
         </Button>
       </footer>

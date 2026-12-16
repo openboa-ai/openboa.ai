@@ -46,9 +46,14 @@ export function chapterHref(step: number) {
   return path === "/" && step > 0 ? "/#" + id : path;
 }
 
-export function readScene(address: Address) {
+export function readScene(address: Address, landing?: ProjectId) {
   const start = chapterIndex(address.pathname, address.hash);
-  if (start < 3) return { start, expanded: false, initial: undefined };
+  if (start < 3) {
+    // Remember a landing in this history entry without changing the chapter link.
+    const level = projects.findIndex((project) => project.id === landing);
+    const initial = start > 0 && level >= 0 ? { ...defaultPose, level } : undefined;
+    return { start, expanded: false, initial };
+  }
 
   const params = new URLSearchParams(address.search);
   const position = (key: string) => {

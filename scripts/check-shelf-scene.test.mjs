@@ -39,6 +39,19 @@ test("chapter fragments stay on the home route and do not turn into a reader", (
   }
 })
 
+test("the landing belongs to the Light or Crossing history entry, never the shelf or another city", () => {
+  for (const hash of ["#lamp", "#city"]) {
+    const link = new URL("/" + hash, web)
+    const { initial, start } = readScene(link, "concert")
+    assert.deepEqual(initial, { ...garden, level: 1 })
+    assert.equal(sceneUrl(link, start, initial), "/" + hash)
+    assert.equal(readScene(link).initial, undefined)
+  }
+  assert.equal(readScene(web, "concert").initial, undefined)
+  assert.deepEqual(readScene(new URL("/approach?city=observatory", web), "concert").initial,
+    { ...garden, level: 2 })
+})
+
 test("leaving the skyline clears only controls that no longer apply", () => {
   const link = new URL("/vision?source=home&city=concert&crane=0.74&view=0.12#read", web)
   const { initial } = readScene(link)

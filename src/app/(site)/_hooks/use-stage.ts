@@ -15,8 +15,11 @@ export function useStage() {
     const dialog = reading.current;
     if (!dialog) return;
     if (showEssay && !dialog.open) {
-      dialog.scrollTop = 0;
       dialog.showModal();
+      // WebKit can scroll back to the focused close button after showModal.
+      const top = history.state?.reading?.top ?? 0;
+      const frame = requestAnimationFrame(() => { dialog.scrollTop = top; });
+      return () => cancelAnimationFrame(frame);
     } else if (!showEssay && dialog.open) dialog.close();
   }, [showEssay]);
 
@@ -28,7 +31,7 @@ export function useStage() {
   const mountBook = useCallback(
     (canvas: HTMLCanvasElement, menu: HTMLDetailsElement) => {
       if (!canvas.getContext("2d", { alpha: false })) return;
-      const { start, initial, expanded } = readScene(location);
+      const { start, initial, expanded } = readScene(location, history.state?.landing);
       display(start);
       const active = mount(canvas, menu, {
         start,
@@ -39,18 +42,22 @@ export function useStage() {
           const dest = sceneUrl(location, step, pose);
           const change = location.pathname !== chapters[step].path;
           if (change) router.push(dest, { scroll: false });
-          else history.replaceState(null, "", dest);
+          else history.replaceState({ landing: projects[pose.level].id }, "", dest);
         },
         settled(step, pose) {
           if (reading.current?.open || step !== readScene(location).start) return;
-          history.replaceState(null, "", sceneUrl(location, step, pose));
+          if (step === 1 || step === 2) {
+            history.replaceState({ landing: projects[pose.level].id }, "");
+          } else {
+            history.replaceState(null, "", sceneUrl(location, step, pose));
+          }
         },
       });
       control.current = active;
       canvas.dataset.mounted = "";
       setShowEssay(expanded);
       const sync = () => {
-        const next = readScene(location);
+        const next = readScene(location, history.state?.landing);
         // An open essay needs its own chapter before the dialog takes focus.
         active.restore(next.start, next.initial, next.expanded);
         setShowEssay(next.expanded);
@@ -71,7 +78,14 @@ export function useStage() {
     [router],
   );
   useLayoutEffect(() => {
-    control.current?.restore(chapterIndex(path, location.hash));
+    const stage = control.current;
+    if (!stage) return;
+    const step = chapterIndex(path, location.hash);
+    stage.restore(step);
+    // A route push creates the new entry asynchronously, after visit returns.
+    if ((step === 1 || step === 2) && !history.state?.landing) {
+      history.replaceState({ landing: projects[stage.snapshot().level].id }, "");
+    }
   }, [path]);
   useLayoutEffect(() => {
     document.documentElement.dataset.appearance = appearance;
@@ -97,8 +111,10 @@ export function useStage() {
     else replaceChapter();
     setShowEssay(false);
   }
-  function advance() {
-    // Keep the open essay in history so Back restores it exactly once.
+  function advance(section: number) {
+    // Save the outgoing reader before navigation unmounts its accordion.
+    const top = reading.current?.scrollTop ?? 0;
+    history.replaceState({ ...history.state, reading: { top, section } }, "");
     setShowEssay(false);
     if (scene === 3) control.current?.go(4);
     else control.current?.replay();
