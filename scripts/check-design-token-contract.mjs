@@ -18,10 +18,11 @@ const [generatedCss, generatedValues, globals, layout, brand] = await Promise.al
   read("src/lib/brand.ts"),
 ])
 
-const [snapshotHash, fontHash, iconHash] = await Promise.all([
+const [snapshotHash, fontHash, iconHash, lockupHash] = await Promise.all([
   digest("src/design-system/openboa.tokens.json"),
   digest("public/fonts/rethink-sans/rethink-sans.woff2"),
   digest("src/app/icon.svg"),
+  digest("public/openboa-lockup.svg"),
 ])
 
 const expectedCommit = "da1b837d2aa8a9c29fa8c64536bb6f839b938a90"
@@ -65,8 +66,15 @@ const checks = [
       existsSync(new URL("public/fonts/rethink-sans/OFL.txt", root)),
   ],
   [
-    "canonical Upright 9 icon asset is exact",
-    iconHash === "48f80de860ae85f0f2801fe91d02dde49d7ffd25b22c81061ad2c41ac43b5155",
+    "the app icon matches the Yogurt 2.0 organic mark exactly",
+    iconHash === "5f36cadb04956a97ce8b59919680f5b9cdd560253a376ceab2742ca760398017" &&
+      iconHash === await digest("node_modules/@openboa/yogurt/design/assets/logo/openboa-mark-organic.svg"),
+  ],
+  [
+    "the README uses the exact Yogurt 2.0 lockup",
+    lockupHash === "5c73fcb001deea883ce8c22cdcdb5e7f2a43bf2db465d68e39c471d6f42c0d67" &&
+      lockupHash === await digest("node_modules/@openboa/yogurt/design/assets/logo/openboa-lockup.svg") &&
+      (await read("README.md")).includes("public/openboa-lockup.svg"),
   ],
   [
     "canonical vision statement and Business of Agents origin are authored in brand module",

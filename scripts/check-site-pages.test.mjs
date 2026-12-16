@@ -94,3 +94,30 @@ test("every rooftop has its own example in the Approach article", () => {
   assert.deepEqual(Object.keys(body).sort(), projects.map(({ id }) => id).sort())
   assert.equal(new Set(Object.values(body)).size, projects.length)
 })
+
+test("the browser and installed app serve the full icon set", async () => {
+  const page = await (await get("/")).text()
+  const links = [...page.matchAll(/<link rel="(?:apple-touch-)?icon" href="([^"]+)"/g)]
+  const manifest = await (await get("/manifest.webmanifest")).json()
+  const urls = [...links.map(match => match[1]), ...manifest.icons.map(icon => icon.src)]
+  const paths = urls.map(url => new URL(url, base).pathname)
+  assert.deepEqual(paths.sort(), [
+    "/apple-touch-icon.png", "/favicon-16.png", "/favicon-32.png", "/favicon-48.png",
+    "/favicon.ico", "/icon.svg", "/icon-192.png", "/icon-512.png",
+    "/maskable-icon-192.png", "/maskable-icon-512.png",
+  ].sort())
+  for (const url of urls) {
+    const path = new URL(url, base).pathname
+    const data = Buffer.from(await (await get(url)).arrayBuffer())
+    if (path === "/icon.svg") {
+      assert.match(data.toString(), /<svg\b/)
+    } else if (path === "/favicon.ico") {
+      assert.equal(data.readUInt16LE(2), 1)
+      assert.equal(data.readUInt16LE(4), 3)
+      assert.deepEqual([6, 22, 38].map(offset => data[offset]), [16, 32, 48])
+    } else {
+      const size = path === "/apple-touch-icon.png" ? 180 : Number(path.match(/(\d+)\.png$/)[1])
+      assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [size, size], path)
+    }
+  }
+})
