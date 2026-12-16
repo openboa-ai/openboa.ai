@@ -32,7 +32,7 @@ This repository contains the OpenBoa website. The agents are animated locally in
 
 ## Run locally
 
-Use Node.js 24.5.0 and pnpm 10.30.2 to match CI. The tests import TypeScript directly.
+Use Node.js 24 and pnpm 10. CI reads the exact Node.js version from [`.node-version`](.node-version) and the pnpm version from [`package.json`](package.json). The tests import TypeScript directly.
 
 ```sh
 pnpm install --frozen-lockfile
