@@ -33,5 +33,7 @@ Keep the Swiss dots registered to each surface, including the foliage, windows a
 ## Navigation and drawing
 - `scene.ts` defines the chapter links, projects, accessible announcements and address format. The address records the intended destination even while the drawing is still catching up.
 - `timeline.ts` maps a continuous position to the caption, sound, bridge construction and cable car. The drawn and dragged car use the same trip in opposite directions.
+- `shelf-light.ts` keeps the live light, last deliberate aim and resident response together. `director.ts` coordinates the frame loop and handoff to the lamp.
+- `controls.ts` interprets the wheel, keyboard and pointer. It keeps each drag with the shelf light, car or skyline control until release or cancellation.
 
 Use Node.js 24.5.0 to match CI. Run `pnpm test:shelf` to check the chapter links, saved positions and announcements.

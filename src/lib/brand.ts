@@ -110,6 +110,7 @@ export interface VisionAct {
 }
 
 export const OPENBOA_VISION = {
+  horizon: "Then what could a city build?",
   headline: "Every limit has a shelf life.",
   statement:
     "Nothing is permanently out of reach. OpenBoa exists to break what stands between imagination and reality.",
