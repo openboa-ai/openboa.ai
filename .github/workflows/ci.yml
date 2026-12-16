@@ -46,6 +46,9 @@ jobs:
       - name: Check responsive composition
         run: pnpm test:responsive
 
+      - name: Check shelf interactions
+        run: pnpm test:shelf
+
       - name: Type check
         run: pnpm exec tsc --noEmit
 

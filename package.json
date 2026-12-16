@@ -2,6 +2,7 @@
   "name": "openboa.ai",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@10.30.2",
   "engines": {
     "node": ">=20.9.0"
@@ -15,6 +16,7 @@
     "tokens:check": "node scripts/generate-openboa-tokens.mjs --check",
     "check:yogurt": "yogurt check",
     "test:design": "pnpm tokens:check && node scripts/check-design-token-contract.mjs && pnpm check:yogurt",
+    "test:shelf": "node --test scripts/check-shelf-*.test.mjs",
     "test:responsive": "pnpm test:design && node scripts/check-responsive-css.mjs && node --test scripts/check-webmcp-contract.test.mjs",
     "test:repository-security": "node --test scripts/check-repository-security.test.mjs && node scripts/check-repository-security.mjs",
     "test:security": "node scripts/check-security-headers.mjs"
