@@ -25,9 +25,9 @@
   "dependencies": {
     "@openboa/yogurt": "https://github.com/openboa-ai/yogurt/releases/download/v2.0.0/openboa-yogurt-2.0.0.tgz",
     "@ui-sdk/react": "0.1.0-beta.13",
-    "next": "16.4.5",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
