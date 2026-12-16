@@ -1,153 +1,61 @@
+import assert from "node:assert/strict"
 import { existsSync } from "node:fs"
 import { readFile } from "node:fs/promises"
-import { exit } from "node:process"
 
 const root = new URL("../", import.meta.url)
 const read = (path) => readFile(new URL(path, root), "utf8")
+const [base, layout, site, stage, shelf, surface, rules, reader, controls, director, hook, next, sitemap, llms] =
+  await Promise.all([
+    "src/app/globals.css", "src/app/layout.tsx", "src/app/(site)/layout.tsx",
+    "src/app/(site)/_components/site-stage.tsx", "src/app/(site)/_components/shelf.tsx",
+    "src/app/(site)/_components/shelf.css", "src/app/(site)/_components/stage.css",
+    "src/app/(site)/reading.module.css", "src/features/shelf/controls.ts",
+    "src/features/shelf/director.ts", "src/app/(site)/_hooks/use-stage.ts",
+    "next.config.ts", "src/app/sitemap.ts", "public/llms.txt",
+  ].map(read))
 
-const [
-  css,
-  layout,
-  nextConfig,
-  shell,
-  stage,
-  hud,
-  homeView,
-  approachView,
-  visionView,
-  holdControl,
-  sitemap,
-  llms,
-] = await Promise.all([
-  read("src/app/globals.css"),
-  read("src/app/layout.tsx"),
-  read("next.config.ts"),
-  read("src/components/openboa-shell.tsx"),
-  read("src/components/openboa-swarm-stage.tsx"),
-  read("src/components/openboa-hud.tsx"),
-  read("src/components/openboa-home-view.tsx"),
-  read("src/components/openboa-approach-view.tsx"),
-  read("src/components/openboa-vision-view.tsx"),
-  read("src/components/vision-controls.tsx"),
-  read("src/app/sitemap.ts"),
-  read("public/llms.txt"),
-])
+assert.doesNotMatch(layout, /["']use client["']|<SiteStage\b|<Yogurt\b/)
+assert.match(stage, /<Yogurt\b[^>]*appearance=\{appearance\}/)
+assert.equal(site.match(/<SiteStage\b/g)?.length, 1)
+assert.equal(shelf.match(/<canvas\b/g)?.length, 1)
+assert.match(surface, /\.slate\s*\{[^}]*position:\s*fixed;[^}]*view-transition-name:\s*none;/s)
+assert.match(base, /body\s*\{[^}]*overflow-x:\s*clip;/s)
+assert.match(surface, /@media \(max-aspect-ratio:/)
+assert.match(surface, /@media \(max-height: .*orientation: landscape/)
+assert.match(rules, /\.ob-legend\b/)
+assert.match(rules, /font-size:\s*clamp\(/)
+assert.match(rules, /min-height:\s*44px/)
+assert.match(rules, /@media \(prefers-reduced-motion: reduce\)/)
+assert.match(reader, /@media print/)
+// A viewport-height body adds a blank sheet to the printed article.
+assert.match(base, /@media screen\s*\{\s*body\s*\{[^}]*min-height:\s*100dvh;/)
+assert.match(hook, /if \(!canvas\.getContext\(/)
+assert.match(director, /document\.hidden/)
+assert.match(director, /prefers-reduced-motion: reduce/)
+assert.match(director, /new ResizeObserver\(/)
+assert.match(shelf, /aria-pressed=\{sound\}/)
+assert.match(shelf, /aria-label="Menu"/)
+assert.match(stage, /aria-current=/)
+assert.match(stage, /aria-haspopup="dialog"/)
+assert.match(stage, /EXTERNAL_LINKS\.github/)
+assert.match(stage, /<CausalShutter\b/)
+assert.match(controls, /"Escape"/)
+assert.match(controls, /"ArrowRight"/)
+assert.match(controls, /"ArrowLeft"/)
+assert.match(controls, /"pointercancel"/)
+assert.match(controls, /"lostpointercapture"/)
+console.log("PASS: one fixed stage, responsive layout, keyboard, touch and text fallback")
 
-const llmsCanonicalPaths = new Set(
-  Array.from(llms.matchAll(/https:\/\/[^\s)]+/g), ([raw]) => {
-    try {
-      const parsed = new URL(raw)
-      return parsed.origin === "https://www.openboa.ai" ? parsed.pathname : null
-    } catch {
-      return null
-    }
-  }).filter(Boolean),
-)
-
-const checks = [
-  [
-    "root layout mounts one persistent OpenBoa provider and shell",
-    layout.includes("<OpenBoaProvider>") && layout.includes("<OpenBoaShell>{children}</OpenBoaShell>"),
-  ],
-  [
-    "persistent shell mounts the single WebGL swarm stage outside route views",
-    shell.includes("<OpenBoaSwarmStage />") &&
-      !homeView.includes("<canvas") &&
-      !approachView.includes("<canvas") &&
-      !visionView.includes("<canvas"),
-  ],
-  [
-    "persistent stage stays fixed and excluded from view-transition capture",
-    /\.persistent-stage\s*\{[^}]*position:\s*fixed;[^}]*inset:\s*0;[^}]*view-transition-name:\s*none;/s.test(css),
-  ],
-  [
-    "body prevents horizontal viewport overflow",
-    /body\s*\{[^}]*overflow-x:\s*clip;/s.test(css),
-  ],
-  [
-    "HUD exposes Home, Approach, and Vision across desktop and mobile navigation",
-    hud.includes('href: "/"') &&
-      hud.includes('href: "/approach"') &&
-      hud.includes('href: "/vision"') &&
-      hud.includes('aria-label="Primary"') &&
-      hud.includes('aria-label="Primary mobile"') &&
-      hud.includes("EXTERNAL_LINKS.github"),
-  ],
-  [
-    "Home Act 01 uses responsive clamp display scale without duplicate Vision CTA",
-    homeView.includes("clamp(3.15rem,9.4vw,8.7rem)") &&
-      homeView.includes("<HoldToBreakControl />") &&
-      !homeView.slice(0, homeView.indexOf("ACT 02")).includes('href="/vision"'),
-  ],
-  [
-    "Home Act 02 connects to Approach and Act 03 connects to Vision and GitHub",
-    homeView.includes('href="/approach"') &&
-      homeView.includes('href="/vision"') &&
-      homeView.includes("EXTERNAL_LINKS.github"),
-  ],
-  [
-    "Hold control stays accessible with minimal chrome and keyboard support",
-    holdControl.includes("aria-pressed={holding}") &&
-      holdControl.includes('e.code === "Space"') &&
-      holdControl.includes("bg-transparent border-0"),
-  ],
-  [
-    "3D stage implements four distinct topologies including rectilinear Approach walls",
-    stage.includes("aPosHome") &&
-      stage.includes("aPosSphere") &&
-      stage.includes("aPosHorizon") &&
-      stage.includes("aPosApproach") &&
-      stage.includes("portalGroup"),
-  ],
-  [
-    "3D stage handles WebGL failure, context loss, hidden tabs, and reduced motion",
-    stage.includes("webglcontextlost") &&
-      stage.includes("webglcontextrestored") &&
-      stage.includes("data-webgl-fallback") &&
-      stage.includes("document.hidden") &&
-      stage.includes("prefers-reduced-motion: reduce"),
-  ],
-  [
-    "CSS provides explicit prefers-reduced-motion fallback",
-    css.includes("@media (prefers-reduced-motion: reduce)"),
-  ],
-  [
-    "legacy /about path redirects cleanly to /vision and retired /pattern route is absent",
-    nextConfig.includes('source: "/about"') &&
-      nextConfig.includes('destination: "/vision"') &&
-      !existsSync(new URL("src/app/pattern/page.tsx", root)),
-  ],
-  [
-    "sitemap covers /, /approach, and /vision without retired routes",
-    sitemap.includes("/approach") &&
-      sitemap.includes("/vision") &&
-      !sitemap.includes("/about") &&
-      !sitemap.includes("/pattern"),
-  ],
-  [
-    "Home Act 01 renders the single first-entry OPENBOA -> BUSINESS OF AGENTS eyebrow morph while keeping header lockup uncluttered",
-    homeView.includes("<OpenBoaBrandMorph") &&
-      !hud.includes("<OpenBoaBrandMorph") &&
-      css.includes(".boa-eyebrow-prefix") &&
-      css.includes(".boa-eyebrow-tail"),
-  ],
-  [
-    "Vision view includes the Open + Boa name-origin colophon",
-    visionView.includes("openboa-name-origin") &&
-      visionView.includes("OPENBOA_VISION.nameOrigin"),
-  ],
-  [
-    "llms.txt publishes canonical vision, Business of Agents origin, and route directory",
-    llms.includes("Every limit has a shelf life.") &&
-      llms.includes("Business of Agents") &&
-      llmsCanonicalPaths.has("/") &&
-      llmsCanonicalPaths.has("/approach") &&
-      llmsCanonicalPaths.has("/vision"),
-  ],
-]
-
-const failures = checks.filter(([, passed]) => !passed)
-for (const [name, passed] of checks) {
-  console.log(`${passed ? "PASS" : "FAIL"}: ${name}`)
+assert.match(next, /source: "\/about",\s*destination: "\/vision",\s*permanent: true/)
+assert.match(sitemap, /Object\.entries\(pages\)/)
+assert.doesNotMatch(sitemap, /\/(?:about|pattern|concepts)/)
+assert.ok(!existsSync(new URL("src/app/pattern/page.tsx", root)))
+const urls = new Set(Array.from(llms.matchAll(/https:\/\/www\.openboa\.ai(\/[^\s)]*)/g), m => m[1]))
+for (const path of ["/", "/approach", "/vision"]) {
+  const page = await read("src/app/(site)" + (path === "/" ? "" : path) + "/page.tsx")
+  assert.doesNotMatch(page, /["']use client["']|<canvas\b/)
+  assert.ok(page.includes('pageMetadata("' + path + '")'))
+  assert.ok(urls.has(path))
 }
-if (failures.length > 0) exit(1)
+assert.ok(llms.includes("Every limit has a shelf life.") && llms.includes("Business of Agents"))
+console.log("PASS: public pages, permanent redirect, sitemap and text directory")

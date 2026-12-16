@@ -1,0 +1,97 @@
+/* The page is also a text alternative to the canvas and a printable edition. */
+.article {
+  min-height: 100svh;
+  padding: var(--boa-space-24) max(var(--boa-space-20), 6vw) 8vh;
+  color: var(--boa-color-neutral-700);
+  background: var(--boa-color-neutral-100);
+  font: 450 clamp(17px, 1.35vw, 21px) / 1.5 var(--boa-font-family);
+  letter-spacing: -0.02em;
+}
+.article nav {
+  display: flex;
+  gap: var(--boa-space-24);
+  font-size: 0.9em;
+  justify-content: center;
+}
+.article a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.article a:is([aria-current], :hover) {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.illustration {
+  margin: var(--boa-space-24) auto;
+  max-width: 44rem;
+  aspect-ratio: 1200 / 630;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.copy {
+  max-width: 55ch;
+  margin-inline: auto;
+}
+.copy h1 {
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 540;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  margin-bottom: 0.4em;
+  text-wrap: balance;
+}
+.copy h2 {
+  margin: 1.4em 0 0.3em;
+  font-size: 1.32em;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.copy section p + p {
+  margin-top: 0.8em;
+}
+.copy section {
+  break-inside: avoid;
+}
+@media screen {
+  .main:not(:has(canvas[data-mounted])) :global(.ob-site) {
+    visibility: hidden;
+  }
+  .main:has(canvas[data-mounted]) .article {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    padding: 0;
+  }
+  .main:has(canvas[data-mounted]) .article :is(nav, .illustration) {
+    display: none;
+  }
+}
+/* Avoid flashing the reading view during hydration. It stays available if loading fails. */
+@media screen and (scripting: enabled) {
+  .main:not(:has(canvas[data-mounted])) .article {
+    transition: visibility 0s 800ms;
+    @starting-style {
+      visibility: hidden;
+    }
+  }
+}
+@media print {
+  .main :global(.ob-site),
+  .article nav {
+    display: none;
+  }
+  .article {
+    font-size: 11pt;
+    padding: 0;
+    min-height: 0;
+  }
+  .illustration {
+    max-width: 24rem;
+    print-color-adjust: exact;
+  }
+}

@@ -6,20 +6,20 @@ Nothing is permanently out of reach. OpenBoa exists to break what stands between
 
 ## The name
 
-In **OpenBoa**, **Boa** stands for **Business of Agents**. Breaking limits is OpenBoa's permanent purpose; we put it to work by building the Business of Agents in the open through companies and systems where human direction meets continuous autonomous execution.
+Boa stands for Business of Agents. OpenBoa explores how AI agents working together can expand what one person can imagine and create.
 
 ## Primary pages
 
-- Home: https://www.openboa.ai/
-- Approach (How walls give way): https://www.openboa.ai/approach
-- Vision (Nothing is permanently out of reach): https://www.openboa.ai/vision
+- [Home](https://www.openboa.ai/) asks how big one person’s dream could grow with a city of AI agents.
+- [Approach](https://www.openboa.ai/approach) explores how AI agents can build, test and discover new possibilities in one person’s idea.
+- [Vision](https://www.openboa.ai/vision) imagines a future where the closer someone gets to their dream, the bigger it grows.
 
-## Canonical links
+## Read the essays
 
-- Website: https://www.openboa.ai/
-- GitHub organization: https://github.com/openboa-ai
-- X: https://x.com/openboa_ai
+- [How big is a team of one?](https://www.openboa.ai/approach#read)
+- [A civilisation of inventors](https://www.openboa.ai/vision#read)
 
-## Vision & Approach summary
+## Elsewhere
 
-Most ceilings survive out of habit rather than natural law. Today, OpenBoa advances its vision through the Business of Agents—building environments that collapse coordination drag, operate continuously under clear human authority, separate human purpose from repetitive toil, and prove boundaries by crossing them in the open.
+- [GitHub](https://github.com/openboa-ai)
+- [X](https://x.com/openboa_ai)

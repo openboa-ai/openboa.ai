@@ -1,27 +1,13 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/brand";
+import { pages } from "@/lib/site-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-11-25T00:00:00.000Z");
-  return [
-    {
-      url: `${SITE_URL}/`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-      images: [`${SITE_URL}/openboa-open-graph.png`],
-    },
-    {
-      url: `${SITE_URL}/approach`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/vision`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-  ];
+  return Object.entries(pages).map(([path, page]) => ({
+    url: new URL(path, SITE_URL).href,
+    images: [SITE_URL + page.image],
+    lastModified: new Date("2026-12-16T00:00:00.000Z"),
+    changeFrequency: "monthly",
+    priority: path === "/" ? 1 : 0.9,
+  }));
 }

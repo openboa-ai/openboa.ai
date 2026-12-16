@@ -20,19 +20,20 @@ test("createYogurtAgent requires a host action policy and guards against SSR", (
   )
 })
 
-test("OpenBoaProvider registers WebMCP tools inside useEffect with confirmation gating and cleanup", async () => {
-  const provider = await read("src/components/openboa-context.tsx")
+test("the interactive stage registers WebMCP tools inside useEffect with confirmation gating and cleanup", async () => {
+  const hook = await read("src/app/(site)/_hooks/use-stage.ts")
+  assert.match(hook, /useAgentTools\(\)/)
+  const provider = await read("src/app/(site)/_hooks/use-agent-tools.ts")
   assert.match(provider, /useEffect\(\(\) => \{\s*const agent = createYogurtAgent\(\{\s*allow:\s*\(step\)\s*=>\s*!step\.confirm,?\s*\}\)/s)
   assert.match(provider, /registerTools\(agent,\s*\{\s*allow:\s*\(\)\s*=>\s*true,?\s*\}\)/s)
   assert.match(provider, /if \(typeof unregister === "function"\) unregister\(\)/)
 })
 
-test("decorative WebGL canvas and corner reticles are hidden from agent snapshots", async () => {
-  const [stage, hud] = await Promise.all([
-    read("src/components/openboa-swarm-stage.tsx"),
-    read("src/components/openboa-hud.tsx"),
-  ])
-  assert.ok(stage.includes('data-agent-hidden=""'))
-  assert.ok(stage.includes('aria-hidden="true"'))
-  assert.ok(hud.includes('data-agent-hidden=""'))
+test("the decorative canvas and residents stay out of agent and accessibility snapshots", async () => {
+  const stage = await read("src/app/(site)/_components/shelf.tsx")
+  for (const element of ["canvas", "div"]) {
+    const tag = stage.match(new RegExp('<' + element + '[^>]*className="sl-(?:art|resident)"[^>]*>'))?.[0]
+    assert.ok(tag?.includes('data-agent-hidden=""'))
+    assert.ok(tag.includes('aria-hidden="true"'))
+  }
 })
