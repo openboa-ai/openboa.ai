@@ -55,6 +55,14 @@ Keep the Swiss dots registered to each surface, including the foliage, windows a
 - `shelf-light.ts` keeps the live light, last deliberate aim and resident response together. `director.ts` coordinates the frame loop and handoff to the lamp.
 - `controls.ts` interprets the wheel, keyboard and pointer. It keeps each drag with the shelf light, car or skyline control until release or cancellation.
 
+## Maintaining the build
+
+The shelf tests import TypeScript directly in Node.js. Keep the Node.js major in `engines` and `@types/node` aligned with [the CI runtime](../../.node-version). Use the pnpm version from [package.json](../../package.json) to regenerate the lockfile. On a clean checkout, generate Next.js route types before checking TypeScript.
+
+Update Next.js and `eslint-config-next` together. Keep React and React DOM on the same patch and check the UI SDK version against the one pinned by Yogurt. Run `pnpm install --frozen-lockfile --strict-peer-dependencies` and the checks below after a dependency update.
+
+The [repository controls](security-20260813/spec.md) and [November dependency review](security-dependencies-20261117/verification.md) document past decisions. The [workflows](../../.github/workflows) define the current checks.
+
 ## Verification
 
 Run the [local checks](../../README.md#verification). Then check the full sequence on desktop and touch, with motion enabled and reduced. Repeat the light and contrast checks in Day and Night.

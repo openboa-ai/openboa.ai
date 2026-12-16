@@ -42,9 +42,11 @@ test("chapter fragments stay on the home route and do not turn into a reader", (
 test("the landing belongs to the Light or Crossing history entry, never the shelf or another city", () => {
   for (const hash of ["#lamp", "#city"]) {
     const link = new URL("/" + hash, web)
-    const { initial, start } = readScene(link, "concert")
-    assert.deepEqual(initial, { ...garden, level: 1 })
-    assert.equal(sceneUrl(link, start, initial), "/" + hash)
+    for (const [level, city] of ["garden", "concert", "observatory"].entries()) {
+      const { initial, start } = readScene(link, city)
+      assert.deepEqual(initial, { ...garden, level })
+      assert.equal(sceneUrl(link, start, initial), "/" + hash)
+    }
     assert.equal(readScene(link).initial, undefined)
   }
   assert.equal(readScene(web, "concert").initial, undefined)
