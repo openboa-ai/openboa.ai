@@ -24,24 +24,23 @@ test("each initial response contains a complete, distinct story and matching dis
     const graphs = Array.from(html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g), m => JSON.parse(m[1]))
     const page = graphs.find(item => item["@type"] === "WebPage")
     const site = graphs.flatMap(item => item["@graph"] ?? []).find(item => item["@type"] === "WebSite")
-    const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "")
-    const article = markup.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1]
+    const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1]
     const url = origin + path
     const picture = origin + "/openboa-" + image + ".png"
     assert.equal(page.url, url)
     assert.equal(page.isPartOf["@id"], site["@id"])
     assert.equal(page.primaryImageOfPage.url, picture)
-    assert.equal(new URL(markup.match(/<link rel="canonical" href="([^"]+)"/)[1]).href, url)
-    assert.doesNotMatch(markup, /name="robots" content="[^"]*noindex/)
-    assert.ok(markup.includes("<title>" + page.name + "</title>"))
-    assert.ok(markup.includes('name="description" content="' + page.description + '"'))
+    assert.equal(new URL(html.match(/<link rel="canonical" href="([^"]+)"/)[1]).href, url)
+    assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/)
+    assert.ok(html.includes("<title>" + page.name + "</title>"))
+    assert.ok(html.includes('name="description" content="' + page.description + '"'))
     for (const key of ["og", "twitter"]) {
       for (const [name, content] of [["title", page.name], ["description", page.description], ["image", picture]]) {
-        assert.ok(markup.includes(key + ":" + name + '" content="' + content + '"'), path + " " + key + ":" + name)
+        assert.ok(html.includes(key + ":" + name + '" content="' + content + '"'), path + " " + key + ":" + name)
       }
-      assert.ok(markup.includes(key + ':image:alt"'))
+      assert.ok(html.includes(key + ':image:alt"'))
     }
-    assert.equal(markup.match(/<h1\b/g)?.length, 1)
+    assert.equal(html.match(/<h1\b/g)?.length, 1)
     assert.equal(article.match(/<h2\b/g)?.length, count)
     const { heading, lead, sections } = articles[path]
     assert.ok(article.includes(heading) && article.includes(lead), path)
@@ -54,8 +53,8 @@ test("each initial response contains a complete, distinct story and matching dis
         assert.ok(rendered[index].includes(paragraph), paragraph)
       }
     }
-    assert.equal(markup.match(/<canvas\b/g)?.length, 1)
-    assert.doesNotMatch(markup, /<dialog\b[^>]*>[\s\S]*?<article\b/)
+    assert.equal(html.match(/<canvas\b/g)?.length, 1)
+    assert.doesNotMatch(html, /<dialog\b[^>]*>[\s\S]*?<article\b/)
     for (const [href] of routes) assert.ok(article.includes('href="' + href + '"'))
     titles.add(page.name)
     headings.add(article.match(/<h1[^>]*>([^<]+)<\/h1>/)[1])
