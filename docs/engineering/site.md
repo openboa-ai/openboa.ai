@@ -12,7 +12,12 @@ On the opening shelf, move the pointer or touch the illustration to steer the li
 
 Scroll while lighting the shelf to carry that light into the lamp. The live plate stays behind the shutters while the bright region curves towards the reflector. A single Swiss dot screen changes from the reflected patch to the projected beam. The horizontal position sets the arm's initial reach. The upper, middle and lower thirds of the shelf aim at the corresponding city landings. On touch, the last tap or sideways stroke survives a separate vertical swipe. Reversing the scroll retraces the fold. With reduced motion the selected landing appears directly.
 
+The bottom arrow remembers the last deliberate pause of the light as the pointer crosses the other shelves. The shelf rules form the lamp arms. One slate lifts the blue resident onto the upper arm while the ledge under the green resident descends. The left and right buildings share one projection for both drawing and aiming.
+
+On the next scroll the camera follows the lit landing. Starting at the flag, the beam bends into the crossing. Its upper edge gathers into the cable, its centre forms the hangers and its lower edge meets the route. The agents replace the dotted span with solid parts from both banks. Reversing the gesture unfolds those dots into the beam.
+
 ## Navigation and drawing
 - `scene.ts` defines the chapter links, projects, accessible announcements and address format. The address records the intended destination even while the drawing is still catching up.
+- `timeline.ts` maps a continuous position to the caption, sound, bridge construction and cable car. The drawn and dragged car use the same trip in opposite directions.
 
 Use Node.js 24.5.0 to match CI. Run `pnpm test:shelf` to check the chapter links, saved positions and announcements.
